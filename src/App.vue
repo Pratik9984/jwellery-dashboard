@@ -193,14 +193,14 @@
                   <span class="animate-pulse text-xs font-mono font-bold uppercase tracking-wider">Scanning vault...</span>
                 </div>
                 <div v-else-if="lowStockVariants.length === 0" class="py-8 text-center text-xs text-sage font-mono font-bold uppercase tracking-wider bg-sage/5 border border-sage/10 rounded-lg">
-                  ✓ Vault stock optimal. All watches cased and loaded.
+                  ✓ Vault stock optimal. All jewellery items cased and loaded.
                 </div>
                 <div v-else class="overflow-x-auto">
                   <table class="w-full text-left text-xs">
                     <thead>
                       <tr class="border-b border-steel/15 text-steel font-bold font-mono text-[10px] tracking-wider uppercase">
-                        <th class="pb-3.5">Model / Dial</th>
-                        <th class="pb-3.5">Diameter</th>
+                        <th class="pb-3.5">Product / Metal</th>
+                        <th class="pb-3.5">Size</th>
                         <th class="pb-3.5 font-mono">SKU</th>
                         <th class="pb-3.5 text-right">Available Stock</th>
                       </tr>
@@ -237,7 +237,7 @@
                   <div v-for="cat in categoryAnalysis" :key="cat.name" class="space-y-1.5 text-xs text-left">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-ink capitalize">{{ cat.name }}</span>
-                      <span class="font-mono text-steel">{{ cat.count }} models ({{ cat.pct }}%)</span>
+                      <span class="font-mono text-steel">{{ cat.count }} items ({{ cat.pct }}%)</span>
                     </div>
                     <!-- Custom SVG progress bar -->
                     <div class="w-full bg-bone-dark/60 rounded-full h-1.5 overflow-hidden">
@@ -249,10 +249,10 @@
 
               <!-- Database Size summary -->
               <div class="bg-white border border-steel/15 shadow-xs rounded-xl p-6 flex flex-col justify-between space-y-4">
-                <h3 class="text-xs font-mono font-bold tracking-widest text-steel uppercase text-left">Chronometrics Ledger</h3>
+                <h3 class="text-xs font-mono font-bold tracking-widest text-steel uppercase text-left">Jewellery Ledger</h3>
                 <div class="grid grid-cols-2 gap-4 text-left">
                   <div class="bg-bone p-3 rounded-lg border border-steel/10">
-                    <span class="text-[9px] font-mono text-steel uppercase tracking-widest">Active Models</span>
+                    <span class="text-[9px] font-mono text-steel uppercase tracking-widest">Active Products</span>
                     <p class="font-display text-xl font-bold text-ink mt-1">{{ products.length }}</p>
                   </div>
                   <div class="bg-bone p-3 rounded-lg border border-steel/10">
@@ -312,7 +312,7 @@
                     <th class="py-4 px-6">Order Reference ID</th>
                     <th class="py-4 px-4">Date</th>
                     <th class="py-4 px-4">Client Name</th>
-                    <th class="py-4 px-4">Dials</th>
+                    <th class="py-4 px-4">Items</th>
                     <th class="py-4 px-4 text-right">Invoice Value</th>
                     <th class="py-4 px-4 text-center">Status</th>
                     <th class="py-4 px-6 text-center">Operations</th>
@@ -364,7 +364,7 @@
             <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
               <input v-model="productSearchQuery"
                      type="text" 
-                     placeholder="Search model, strap, crystal..." 
+                     placeholder="Search product, metal, gemstone..." 
                      class="w-full sm:w-64 bg-white border border-steel/20 rounded-md px-3.5 py-2 text-xs text-ink placeholder:text-steel/50 focus:outline-none focus:border-ink transition-colors font-mono" />
               
               <select v-model="productFilterCategory" 
@@ -376,7 +376,7 @@
             
             <button @click="openNewProductModal" 
                     class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-lg bg-ink border border-ink px-5 py-2.5 text-xs font-bold text-white hover:bg-opacity-90 transition-all cursor-pointer uppercase tracking-wider font-mono">
-              <span>+</span> Add Model
+              <span>+</span> Add Product
             </button>
           </div>
 
@@ -385,7 +385,7 @@
             <span class="animate-pulse text-xs font-mono font-bold uppercase tracking-wider font-semibold">Catalog sync in progress...</span>
           </div>
           <div v-else-if="filteredProducts.length === 0" class="py-24 text-center text-sm text-steel bg-white border border-steel/15 rounded-xl">
-            No watches found matching parameters.
+            No items found matching parameters.
           </div>
           <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div v-for="prod in filteredProducts" :key="prod.id" 
@@ -430,7 +430,7 @@
                   </div>
                   <div class="flex justify-between">
                     <span>Total Variants</span>
-                    <span class="font-bold text-ink">{{ prod.variants.length }} Dial option(s)</span>
+                    <span class="font-bold text-ink">{{ prod.variants.length }} variant option(s)</span>
                   </div>
                   <div class="flex justify-between">
                     <span>Active Stock</span>
@@ -443,7 +443,7 @@
                 <div class="flex gap-2 pt-2 border-t border-steel/10">
                   <button @click="openEditProductModal(prod)" 
                           class="flex-1 rounded-md border border-steel/20 hover:border-ink hover:bg-ink hover:text-white text-ink px-3 py-2 text-xs font-bold transition-all uppercase tracking-wider cursor-pointer font-mono">
-                    Edit Model
+                    Edit Product
                   </button>
                   <button @click="deleteProduct(prod.id)" 
                           class="rounded-md border border-rust/20 hover:border-rust hover:bg-rust hover:text-white text-rust/80 px-3.5 py-2 text-xs font-bold transition-all cursor-pointer">
@@ -569,7 +569,7 @@
                 <div class="space-y-0.5">
                   <span class="font-bold text-ink">{{ item.name }}</span>
                   <p class="text-[10px] text-steel font-mono">
-                    Dial: {{ item.flavor }} &middot; Case: {{ item.size }} &middot; Qty: {{ item.quantity }} &middot; SKU: {{ item.sku }}
+                    Metal/Style: {{ item.flavor }} &middot; Size: {{ item.size }} &middot; Qty: {{ item.quantity }} &middot; SKU: {{ item.sku }}
                   </p>
                 </div>
                 <span class="font-mono font-bold text-ink">₹{{ formatNumber(item.price * item.quantity) }}</span>
@@ -641,7 +641,7 @@
         
         <header class="p-6 border-b border-steel/15 flex items-center justify-between bg-bone">
           <h3 class="text-sm font-mono font-bold text-ink uppercase tracking-wider">
-            {{ productForm.id ? 'Edit Model Detail' : 'Create Horology Model' }}
+            {{ productForm.id ? 'Edit Product Detail' : 'Create Jewelry Product' }}
           </h3>
           <button @click="productForm = null" class="p-1 text-steel hover:text-ink text-base transition-colors cursor-pointer font-bold">✕</button>
         </header>
@@ -672,7 +672,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="md:col-span-2 space-y-1.5">
               <label class="font-mono font-bold text-[10px] text-steel uppercase">Featured tags / Badge</label>
-              <input v-model="productForm.benefitTag" type="text" placeholder="e.g. Swiss Caliber, 2-Year Warranty"
+              <input v-model="productForm.benefitTag" type="text" placeholder="e.g. Platinum, IGI Certified"
                      class="w-full bg-white border border-steel/20 rounded px-3 py-2 text-ink placeholder:text-steel/40 focus:outline-none focus:border-ink transition-colors font-sans" />
             </div>
           </div>
@@ -685,43 +685,43 @@
             </div>
             <div class="space-y-1.5">
               <label class="font-mono font-bold text-[10px] text-steel uppercase">Care & Maintenance Instructions</label>
-              <textarea v-model="productForm.howToUse" rows="3" placeholder="Winding guides, water submersion care, servicing timelines..."
+              <textarea v-model="productForm.howToUse" rows="3" placeholder="Care instructions, cleaning, storing details..."
                         class="w-full bg-white border border-steel/20 rounded px-3 py-2 text-ink placeholder:text-steel/40 focus:outline-none focus:border-ink transition-colors font-sans"></textarea>
             </div>
           </div>
 
-          <!-- Horology Technical Specifications section (semantically mapped facts) -->
+          <!-- Jewellery Specifications section (semantically mapped facts) -->
           <div class="border-t border-steel/15 pt-4 space-y-3">
-            <h4 class="font-bold text-ink uppercase tracking-wider font-mono text-[10px] text-steel">Horological Technical Specifications</h4>
+            <h4 class="font-bold text-ink uppercase tracking-wider font-mono text-[10px] text-steel">Jewellery Specifications</h4>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
               <div class="space-y-1">
-                <label class="font-mono font-bold text-[9px] text-steel uppercase">Movement</label>
-                <input v-model="productForm.nutrition.servingSize" type="text" placeholder="Swiss Quartz"
+                <label class="font-mono font-bold text-[9px] text-steel uppercase">Metal Type</label>
+                <input v-model="productForm.nutrition.servingSize" type="text" placeholder="18K Yellow Gold"
                        class="w-full bg-white border border-steel/20 rounded px-2.5 py-1.5 text-ink focus:outline-none focus:border-ink transition-colors font-sans" />
               </div>
               <div class="space-y-1">
-                <label class="font-mono font-bold text-[9px] text-steel uppercase">Water Res</label>
-                <input v-model="productForm.nutrition.servingsPerContainer" type="text" placeholder="50m"
+                <label class="font-mono font-bold text-[9px] text-steel uppercase">Purity/Karat</label>
+                <input v-model="productForm.nutrition.servingsPerContainer" type="text" placeholder="18K"
                        class="w-full bg-white border border-steel/20 rounded px-2.5 py-1.5 text-ink focus:outline-none focus:border-ink transition-colors font-sans" />
               </div>
               <div class="space-y-1">
-                <label class="font-mono font-bold text-[9px] text-steel uppercase">Strap Material</label>
-                <input v-model="productForm.nutrition.protein" type="text" placeholder="Italian Leather"
+                <label class="font-mono font-bold text-[9px] text-steel uppercase">Gemstone</label>
+                <input v-model="productForm.nutrition.protein" type="text" placeholder="0.50 ct Certified Diamond"
                        class="w-full bg-white border border-steel/20 rounded px-2.5 py-1.5 text-ink focus:outline-none focus:border-ink transition-colors font-sans" />
               </div>
               <div class="space-y-1">
-                <label class="font-mono font-bold text-[9px] text-steel uppercase">Crystal Glass</label>
-                <input v-model="productForm.nutrition.calories" type="text" placeholder="Sapphire Glass"
+                <label class="font-mono font-bold text-[9px] text-steel uppercase">Setting Style</label>
+                <input v-model="productForm.nutrition.calories" type="text" placeholder="Prong Setting"
                        class="w-full bg-white border border-steel/20 rounded px-2.5 py-1.5 text-ink focus:outline-none focus:border-ink transition-colors font-sans" />
               </div>
               <div class="space-y-1">
-                <label class="font-mono font-bold text-[9px] text-steel uppercase">Case Material</label>
-                <input v-model="productForm.nutrition.carbs" type="text" placeholder="316L Steel"
+                <label class="font-mono font-bold text-[9px] text-steel uppercase">Weight</label>
+                <input v-model="productForm.nutrition.carbs" type="text" placeholder="4.2 grams"
                        class="w-full bg-white border border-steel/20 rounded px-2.5 py-1.5 text-ink focus:outline-none focus:border-ink transition-colors font-sans" />
               </div>
               <div class="space-y-1">
-                <label class="font-mono font-bold text-[9px] text-steel uppercase">Warranty</label>
-                <input v-model="productForm.nutrition.fat" type="text" placeholder="2 Years"
+                <label class="font-mono font-bold text-[9px] text-steel uppercase">Certification</label>
+                <input v-model="productForm.nutrition.fat" type="text" placeholder="BIS Hallmarked"
                        class="w-full bg-white border border-steel/20 rounded px-2.5 py-1.5 text-ink focus:outline-none focus:border-ink transition-colors font-sans" />
               </div>
             </div>
@@ -752,10 +752,10 @@
           <!-- Product Variants selector list (strap colors / sizes details) -->
           <div class="border-t border-steel/15 pt-4 space-y-4">
             <div class="flex items-center justify-between">
-              <h4 class="font-bold text-ink uppercase tracking-wider font-mono text-[10px] text-steel">Dial & Case Diameters Variants Matrix</h4>
+              <h4 class="font-bold text-ink uppercase tracking-wider font-mono text-[10px] text-steel">Metal Styles & Sizes Variants Matrix</h4>
               <button @click="addProductVariantRow" 
                       class="px-3 py-1 rounded bg-bone border border-steel/15 text-xxs font-mono font-bold uppercase tracking-wider text-ink hover:border-steel/30 hover:bg-bone-dark transition-all cursor-pointer">
-                + Add Dial Style
+                + Add Variant Style
               </button>
             </div>
             
@@ -773,18 +773,18 @@
                 
                 <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
                   <div class="space-y-1">
-                    <label class="font-mono font-bold text-[9px] text-steel/70 uppercase">Dial/Strap color</label>
-                    <input v-model="v.flavor" type="text" placeholder="Onyx Leather" required
+                    <label class="font-mono font-bold text-[9px] text-steel/70 uppercase">Metal/Stone Style</label>
+                    <input v-model="v.flavor" type="text" placeholder="18K Gold / Diamond" required
                            class="w-full bg-white border border-steel/20 rounded px-2.5 py-1 text-ink focus:outline-none focus:border-ink transition-colors font-sans" />
                   </div>
                   <div class="space-y-1">
-                    <label class="font-mono font-bold text-[9px] text-steel/70 uppercase">Diameter size</label>
-                    <input v-model="v.size" type="text" placeholder="40mm Case" required
+                    <label class="font-mono font-bold text-[9px] text-steel/70 uppercase">Size</label>
+                    <input v-model="v.size" type="text" placeholder="Size 7" required
                            class="w-full bg-white border border-steel/20 rounded px-2.5 py-1 text-ink focus:outline-none focus:border-ink transition-colors font-sans" />
                   </div>
                   <div class="space-y-1">
                     <label class="font-mono font-bold text-[9px] text-steel/70 uppercase">SKU</label>
-                    <input v-model="v.sku" type="text" placeholder="CH-01-A" required
+                    <input v-model="v.sku" type="text" placeholder="J1-PLT-6" required
                            class="w-full bg-white border border-steel/20 rounded px-2.5 py-1 text-ink focus:outline-none focus:border-ink transition-colors font-mono" />
                   </div>
                   <div class="space-y-1">
@@ -956,7 +956,7 @@ export default {
     const tabs = [
       { id: 'dashboard', name: 'Dashboard', symbol: '▩' },
       { id: 'orders', name: 'Orders Ledger', symbol: '▤' },
-      { id: 'products', name: 'Watch Vault', symbol: '⌚' },
+      { id: 'products', name: 'Jewelry Vault', symbol: '💎' },
       { id: 'coupons', name: 'Discount Rules', symbol: '🏷' }
     ];
     const activeTab = ref('dashboard');
@@ -1029,7 +1029,7 @@ export default {
         loadingProducts.value = false;
       }, (err) => {
         console.error(err);
-        triggerToast("Failed to fetch watch vault.", "error");
+        triggerToast("Failed to fetch jewelry vault.", "error");
       });
 
       // 3. Live Coupons sync
@@ -1258,15 +1258,15 @@ export default {
         rating: 5,
         reviewCount: 1,
         nutrition: {
-          servingSize: 'Swiss Quartz',
-          servingsPerContainer: '50m',
-          protein: 'Genuine Italian Leather',
-          calories: 'Sapphire Crystal',
-          carbs: '316L Stainless Steel',
-          fat: '2 Years Warranty'
+          servingSize: '18K Yellow Gold',
+          servingsPerContainer: 18,
+          protein: '0.50 ct Certified Diamond',
+          calories: 'Prong Setting',
+          carbs: '4.2 grams',
+          fat: 'BIS Hallmarked'
         },
         variants: [
-          { flavor: 'Onyx Leather', size: '40mm Case', sku: 'CH-CLASSIC-01', price: 9999, mrp: 12999, stock: 10 }
+          { flavor: 'Yellow Gold / Diamond', size: 'Size 7', sku: 'J-NEW-01', price: 29900, mrp: 35000, stock: 10 }
         ]
       };
     };
@@ -1275,17 +1275,17 @@ export default {
       productForm.value = JSON.parse(JSON.stringify(prod));
       if (!productForm.value.nutrition) {
         productForm.value.nutrition = {
-          servingSize: 'Swiss Quartz',
-          servingsPerContainer: '50m',
-          protein: 'Genuine Italian Leather',
-          calories: 'Sapphire Crystal',
-          carbs: '316L Stainless Steel',
-          fat: '2 Years Warranty'
+          servingSize: '18K Yellow Gold',
+          servingsPerContainer: 18,
+          protein: '0.50 ct Certified Diamond',
+          calories: 'Prong Setting',
+          carbs: '4.2 grams',
+          fat: 'BIS Hallmarked'
         };
       }
       if (!productForm.value.variants || productForm.value.variants.length === 0) {
         productForm.value.variants = [
-          { flavor: 'Default', size: '40mm Case', sku: 'CH-SKU-01', price: 9999, mrp: 12999, stock: 10 }
+          { flavor: 'Yellow Gold / Diamond', size: 'Size 7', sku: 'J-NEW-01', price: 29900, mrp: 35000, stock: 10 }
         ];
       }
       if (!productForm.value.images || productForm.value.images.length === 0) {
@@ -1321,7 +1321,7 @@ export default {
 
     const saveProduct = async () => {
       if (!productForm.value.name.trim() || !db) {
-        triggerToast("Model name is required", "error");
+        triggerToast("Product name is required", "error");
         return;
       }
       if (!productForm.value.images || productForm.value.images.length === 0 || productForm.value.images.some(img => !img.trim())) {
@@ -1329,7 +1329,7 @@ export default {
         return;
       }
       if (productForm.value.variants.some(v => !v.flavor.trim() || !v.size.trim() || !v.sku.trim())) {
-        triggerToast("All variants require dial colors, sizes, and SKU codes", "error");
+        triggerToast("All variants require style descriptions, sizes, and SKU codes", "error");
         return;
       }
 
@@ -1368,7 +1368,7 @@ export default {
         };
 
         await setDoc(pDoc, payload);
-        triggerToast(`Watch Model "${payload.name}" saved successfully`);
+        triggerToast(`Jewelry Product "${payload.name}" saved successfully`);
         productForm.value = null;
       } catch (e) {
         console.error(e);
@@ -1377,13 +1377,13 @@ export default {
     };
 
     const deleteProduct = async (id) => {
-      if (!confirm("Delete this watch model?") || !db) return;
+      if (!confirm("Delete this jewelry product?") || !db) return;
       try {
         await deleteDoc(doc(db, 'products', id));
-        triggerToast("Product deleted from database");
-      } catch (e) {
-        console.error(e);
-        triggerToast("Failed to delete watch model", "error");
+        triggerToast("Product deleted successfully");
+      } catch (error) {
+        console.error(error);
+        triggerToast("Failed to delete jewelry product", "error");
       }
     };
 
